@@ -317,7 +317,7 @@ class Settings(
     var knownUploadIdsJson by preference(KnownUploadIdsJsonKey, "")
     var hasNewUploads by preference(HasNewUploadsKey, false)
 
-    var materialYouEnabled by preference(true)
+    var materialYouEnabled by preference(false)
     var uiEnhancements by preference(true)
     var dynamicTheme by preference(true)
     var themeMode by preference(ThemeMode.AUTO)
@@ -350,9 +350,9 @@ class Settings(
     var showExpressiveMiniPlayerPlaylistButton by preference(ShowExpressiveMiniPlayerPlaylistButtonKey, false)
     var showExpressiveMiniPlayerSubscribeButton by preference(ShowExpressiveMiniPlayerSubscribeButtonKey, false)
     var showExpressiveMiniPlayerLikeButton by preference(ShowExpressiveMiniPlayerLikeButtonKey, false)
-    var showExpressiveMiniPlayerProgress by preference(ShowExpressiveMiniPlayerProgressKey, false)
+    var showExpressiveMiniPlayerProgress by preference(ShowExpressiveMiniPlayerProgressKey, true)
     var expressiveMiniPlayerArtworkPlayback by preference(ExpressiveMiniPlayerArtworkPlaybackKey, false)
-    var expressiveMiniPlayerCookieArtwork by preference(ExpressiveMiniPlayerCookieArtworkKey, true)
+    var expressiveMiniPlayerCookieArtwork by preference(ExpressiveMiniPlayerCookieArtworkKey, false)
     var expressiveMiniPlayerShapeMotion by preference(ExpressiveMiniPlayerShapeMotionKey, true)
 
     var miniplayerFocusMode by preference(false)

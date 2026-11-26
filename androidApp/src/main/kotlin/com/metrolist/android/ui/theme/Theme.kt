@@ -117,11 +117,43 @@ fun MetrolistTheme(
         }
 
     val colorScheme =
-        remember(baseColorScheme, pureBlack, darkTheme) {
-            if (darkTheme && pureBlack) {
-                baseColorScheme.pureBlack()
-            } else {
-                baseColorScheme
+        remember(baseColorScheme, pureBlack, darkTheme, useSystemDynamicColor, themeColor, contrast) {
+            when {
+                darkTheme && pureBlack -> baseColorScheme.pureBlack()
+                useSystemDynamicColor || themeColor != DefaultThemeColor || contrast != 0f -> baseColorScheme
+                darkTheme ->
+                    baseColorScheme.copy(
+                        background = Color(0xFF08090B),
+                        surface = Color(0xFF08090B),
+                        surfaceDim = Color(0xFF08090B),
+                        surfaceBright = Color(0xFF292B32),
+                        surfaceContainerLowest = Color(0xFF050608),
+                        surfaceContainerLow = Color(0xFF101116),
+                        surfaceContainer = Color(0xFF16171D),
+                        surfaceContainerHigh = Color(0xFF1D1F26),
+                        surfaceContainerHighest = Color(0xFF262832),
+                        surfaceVariant = Color(0xFF262832),
+                        onBackground = Color(0xFFF5F5F7),
+                        onSurface = Color(0xFFF5F5F7),
+                        onSurfaceVariant = Color(0xFFB8B9C3),
+                    )
+
+                else ->
+                    baseColorScheme.copy(
+                        background = Color.White,
+                        surface = Color.White,
+                        surfaceBright = Color.White,
+                        surfaceDim = Color(0xFFE8E8EE),
+                        surfaceContainerLowest = Color.White,
+                        surfaceContainerLow = Color(0xFFF7F7FA),
+                        surfaceContainer = Color(0xFFF1F1F5),
+                        surfaceContainerHigh = Color(0xFFEBEBF0),
+                        surfaceContainerHighest = Color(0xFFE4E4EB),
+                        surfaceVariant = Color(0xFFE4E4EB),
+                        onBackground = Color(0xFF15151A),
+                        onSurface = Color(0xFF15151A),
+                        onSurfaceVariant = Color(0xFF50515B),
+                    )
             }
         }
 

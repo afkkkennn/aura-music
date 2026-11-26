@@ -679,8 +679,6 @@ internal fun MiniPlayerCard(
     val cornerRadius =
         if (useDesktopLayout) {
             0.dp
-        } else if (isModern) {
-            modernMiniPlayerHeight(LocalDensity.current) / 2
         } else {
             16.dp
         }
@@ -740,11 +738,11 @@ internal fun MiniPlayerCard(
                         }
                 },
         cornerRadius = cornerRadius,
-        elevation = 8.dp,
+        elevation = if (useDesktopLayout) 0.dp else 2.dp,
         color = backgroundColor,
         border =
             if (isModern) {
-                BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.3f))
+                BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.65f))
             } else {
                 null
             },
@@ -1108,9 +1106,9 @@ private fun ModernMiniPlayerContent(
                 Text(
                     text = currentSong.title,
                     color = contentColor,
-                    fontSize = 13.sp,
-                    lineHeight = 16.sp,
-                    fontWeight = FontWeight.Medium,
+                    fontSize = 14.sp,
+                    lineHeight = 18.sp,
+                    fontWeight = FontWeight.SemiBold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = marqueeModifier,
@@ -1120,8 +1118,8 @@ private fun ModernMiniPlayerContent(
             Text(
                 text = currentSong.artists.joinToString { it.displayName }.takeIf { it.isNotBlank() } ?: stringResource(Res.string.unknown),
                 color = secondaryContentColor,
-                fontSize = 11.sp,
-                lineHeight = 14.sp,
+                fontSize = 12.sp,
+                lineHeight = 16.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = marqueeModifier,

@@ -1958,7 +1958,7 @@ fun PlayerScreen(
                                                             if (usesCanvasThumbnail) {
                                                                 MaterialTheme.typography.titleMedium
                                                             } else {
-                                                                MaterialTheme.typography.titleLarge
+                                                                MaterialTheme.typography.headlineSmall
                                                             },
                                                         fontWeight = FontWeight.Bold,
                                                         color = textBackgroundColor,
@@ -1987,7 +1987,7 @@ fun PlayerScreen(
                                                             if (usesCanvasThumbnail) {
                                                                 MaterialTheme.typography.bodyMedium
                                                             } else {
-                                                                MaterialTheme.typography.titleMedium
+                                                                MaterialTheme.typography.bodyLarge
                                                             },
                                                         color = textBackgroundColor.copy(alpha = 0.7f),
                                                         modifier =
